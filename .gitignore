@@ -1,0 +1,7 @@
+/.quarto/
+**/*.quarto_ipynb
+.venv/
+.DS_Store
+data/raw-data/
+data/processed-data/
+__pycache__/

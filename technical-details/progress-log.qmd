@@ -6,3 +6,8 @@ title: "Progress log"
 
 * [x] Reviewed the project instructions and listed the requirements
 * [x] Brainstormed topics and compared candidate data sources across five regions
+
+**Su: 11-08-2026**
+
+* [x] Chose World Bank infrastructure projects as the topic
+* [x] Tested the IEG ratings, Projects, Documents & Reports and Indicators APIs

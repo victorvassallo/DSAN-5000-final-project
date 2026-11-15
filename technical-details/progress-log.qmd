@@ -17,3 +17,8 @@ title: "Progress log"
 * [x] Drafted the research questions
 * [x] Started the literature review on country and project correlates of World Bank project performance
 * [x] Built a first version on 292 Southeast Asian projects
+
+**Su: 11-15-2026**
+
+* [x] Judged the Southeast Asia version too narrow and re-scoped to all 2,890 rated infrastructure projects worldwide
+* [x] Revised the research questions and chose a three-level outcome as the multiclass target

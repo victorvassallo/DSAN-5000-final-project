@@ -22,3 +22,8 @@ title: "Progress log"
 
 * [x] Judged the Southeast Asia version too narrow and re-scoped to all 2,890 rated infrastructure projects worldwide
 * [x] Revised the research questions and chose a three-level outcome as the multiclass target
+
+**Sa: 11-21-2026**
+
+* [x] Wrote cached API clients and pulled the IEG ratings
+* [x] Downloaded full project records and found that the richest fields need `fl=*`

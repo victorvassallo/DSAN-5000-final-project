@@ -27,3 +27,8 @@ title: "Progress log"
 
 * [x] Wrote cached API clients and pulled the IEG ratings
 * [x] Downloaded full project records and found that the richest fields need `fl=*`
+
+**Su: 11-22-2026**
+
+* [x] Downloaded 2,870 completion reviews after fixing the user agent the document server requires
+* [x] Pulled country indicators and updated the renamed governance indicator codes

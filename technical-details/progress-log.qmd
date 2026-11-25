@@ -32,3 +32,8 @@ title: "Progress log"
 
 * [x] Downloaded 2,870 completion reviews after fixing the user agent the document server requires
 * [x] Pulled country indicators and updated the renamed governance indicator codes
+
+**T: 11-24-2026**
+
+* [x] Cleaned ratings, dates, money, co-financing, sites and results frameworks
+* [x] Wrote parsers for both completion review layouts

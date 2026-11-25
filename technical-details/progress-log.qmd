@@ -37,3 +37,8 @@ title: "Progress log"
 
 * [x] Cleaned ratings, dates, money, co-financing, sites and results frameworks
 * [x] Wrote parsers for both completion review layouts
+
+**W: 11-25-2026**
+
+* [x] Built disbursement curves and the early-warning features
+* [x] Built the delivery index and dropped slippage from it after it loaded against the other components

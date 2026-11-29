@@ -42,3 +42,7 @@ title: "Progress log"
 
 * [x] Built disbursement curves and the early-warning features
 * [x] Built the delivery index and dropped slippage from it after it loaded against the other components
+
+**Su: 11-29-2026**
+
+* [x] EDA: maps, failure rates by stratum, chi-square tests and odds ratios

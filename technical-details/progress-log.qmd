@@ -46,3 +46,7 @@ title: "Progress log"
 **Su: 11-29-2026**
 
 * [x] EDA: maps, failure rates by stratum, chi-square tests and odds ratios
+
+**Th: 12-03-2026**
+
+* [x] Added an event study of disbursements around coups and outbreaks of war

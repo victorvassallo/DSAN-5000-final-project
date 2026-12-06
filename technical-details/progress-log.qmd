@@ -50,3 +50,8 @@ title: "Progress log"
 **Th: 12-03-2026**
 
 * [x] Added an event study of disbursements around coups and outbreaks of war
+
+**Sa: 12-05-2026**
+
+* [x] Embedded lesson sentences and ran PCA, t-SNE and clustering
+* [x] Added NMF themes, embedding-based cause profiles and country delivery profiles

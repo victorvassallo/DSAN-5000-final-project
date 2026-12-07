@@ -55,3 +55,7 @@ title: "Progress log"
 
 * [x] Embedded lesson sentences and ran PCA, t-SNE and clustering
 * [x] Added NMF themes, embedding-based cause profiles and country delivery profiles
+
+**Su: 12-06-2026**
+
+* [x] Supervised learning: feature selection, tuned classifiers and SHAP

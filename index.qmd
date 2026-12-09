@@ -1,0 +1,99 @@
+---
+title: "Faulty Towers?"
+subtitle: "Why one in four World Bank infrastructure projects falls short, and how early it can be seen"
+author: "[Victor Vassallo](about.qmd)"
+jupyter: sea-infra
+execute:
+  echo: false
+  warning: false
+---
+
+::: hero
+# What goes wrong when the world builds?
+
+[Roads, power grids, water systems and flood defenses financed by the World Bank across 148 countries since 1987, read through their ratings, their money, their maps and the evaluators' own words.]{.lead}
+:::
+
+::::::::::: grid
+:::: {.g-col-12 .g-col-md-3}
+::: stat
+[2,890]{.value} [rated infrastructure projects in 148 countries]{.label}
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-3}
+::: stat
+[23%]{.value} [rated Moderately Unsatisfactory or worse]{.label}
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-3}
+::: stat
+[\$310 bn]{.value} [committed to the projects studied]{.label}
+:::
+::::
+
+:::: {.g-col-12 .g-col-md-3}
+::: stat
+[21,652]{.value} [mapped project sites]{.label}
+:::
+::::
+:::::::::::
+
+```{python}
+import plotly.io as pio
+pio.renderers.default = "notebook_connected"
+pio.read_json("report/figures/map_failure.json").show()
+```
+
+## Introduction
+
+Infrastructure is the largest and most visible thing development banks finance. The Asian Development Bank alone estimates that developing Asia needs about \$26 trillion of infrastructure investment between 2016 and 2030 [@adb2017infrastructure], and every region faces similar gaps. When a project falls short, the cost goes beyond the loan: a grid that is never connected, a water system that never reaches the households it was designed for, or a flood barrier left half built leaves people waiting years for the next attempt.
+
+After every World Bank project closes, the Bank's Independent Evaluation Group (IEG) rates it and writes a review explaining what happened. Those reviews, together with the Bank's records of every disbursement, every project site and every results target, are public. They have rarely been read together and at scale. This project collects all 2,890 rated infrastructure investment projects and 2,870 completion reviews and asks what separates the projects that deliver from those that do not.
+
+## Audience
+
+The [report](report/report.qmd) is written for people who fund, plan or oversee infrastructure, such as finance ministries, development bank staff and policy researchers, and assumes no technical background. The technical pages are for data scientists who want to check or extend the analysis, and every step from API calls to models can be rerun from public data.
+
+## Research questions
+
+1.  How often do infrastructure projects fall short worldwide, and how does this vary across regions, income groups, sectors and decades?
+2.  What do evaluators say went wrong, and how do the causes differ across regions, sectors and eras?
+3.  Do projects cluster by the problems they ran into, and do countries form distinct delivery profiles?
+4.  Can approval-time information predict failure, and does a model trained on some regions generalize to others?
+5.  How early in a project's life can failure be seen in its disbursement record?
+6.  What predicts how much of a project's promised delivery actually happens?
+7.  How do political instability, fragility and shocks such as conflict, coups, disasters and financial crises relate to outcomes across turbulent countries?
+8.  Does the experience of the project's task team leader matter, as earlier studies found?
+
+## Literature review
+
+### Good countries or good projects?
+
+The most direct antecedent is a line of research that uses IEG's ratings to ask whether project success is mainly a property of the country or of the project. @isham1999forgotten showed, using the economic rates of return of more than a thousand World Bank-financed projects, that investments earn less where macroeconomic, trade and pricing policies are distorted, and that no kind of project is insulated from a poor policy environment. @denizer2013good extended the question to over 6,000 rated projects and found that country-level policy and institutional quality is strongly associated with outcomes. They also found that most of the variation lies within countries and is linked to project-level factors: size, length, preparation and supervision effort, early-warning flags and the track record of the task manager. @bulman2017good repeated the analysis for the World Bank and the Asian Development Bank and reached the same conclusion for both, with country characteristics explaining only 10 to 25 percent of project outcomes and shorter projects tending to do better. This project asks the same question for infrastructure alone and adds three kinds of evidence those studies did not use: disbursement histories, mapped sites and the text of the reviews.
+
+### What happens inside projects
+
+A second strand looks at how projects are managed. @kilby2000supervision found that early supervision by Bank staff improves project performance and that the gains outweigh the cost. @ika2012critical surveyed World Bank task team leaders and identified supervision as a critical success factor, recommending stronger design and monitoring. @raimondo2016monitoring found that projects with good monitoring and evaluation receive better outcome ratings, using in part a text analysis of IEG's own narratives. @honig2019reporting showed that tight control from headquarters can hurt aid project performance in unpredictable environments, where field staff need room to adapt. Together these studies suggest that much of the answer to "why did it fail" lies in how a project was designed and run, which is exactly what the completion reviews describe.
+
+### Turbulence and fragility
+
+Projects in fragile settings face their own risks. @chauvet2010postconflict found that World Bank projects started soon after a conflict ends are more likely to fail, that the risk declines the longer peace lasts, and that supervision matters most in the first years of peace. Country governance is measured here with the Worldwide Governance Indicators [@kaufmann2011wgi], whose political stability index captures the likelihood of instability and politically motivated violence. This project adds an event-study view, following disbursements through coups and the outbreak of war, which shows the effect of a shock on a project before the rating arrives.
+
+### Why large infrastructure overruns
+
+Infrastructure has a well-documented tendency to cost more, take longer and deliver less than planned. @flyvbjerg2003megaprojects documented systematic cost overruns and benefit shortfalls in large transport projects and traced them to optimism bias and strategic misrepresentation at the planning stage. @flyvbjerg2014megaprojects summarized the pattern as an "iron law" of megaprojects: over budget, over time, over and over again. @ansar2014dams found that the construction costs of large dams averaged about 90% above their approved budgets in real terms. These studies focus on cost and schedule. This one adds the question of whether the money was used at all and whether the targets were met.
+
+### Methods from other fields
+
+Two methods come from outside development economics. Sentence-BERT embeddings [@reimers2019sentence] represent the meaning of each lesson sentence, which allows the review text to be clustered and compared with descriptions of common causes of failure. SHAP values [@lundberg2017unified] explain the predictions of the machine-learning models feature by feature.
+
+## What is on this site
+
+- [Report](report/report.qmd): the findings in plain language, with interactive maps and recommendations.
+- [Data collection](technical-details/data-collection/main.ipynb): four public APIs and 282 MB of raw data.
+- [Data cleaning](technical-details/data-cleaning/main.ipynb): parsing reviews and transactions, and building the delivery index.
+- [Exploratory data analysis](technical-details/eda/main.ipynb): maps, strata, odds ratios and an event study of coups.
+- [Unsupervised learning](technical-details/unsupervised-learning/main.ipynb): what 27,000 lesson sentences say went wrong.
+- [Supervised learning](technical-details/supervised-learning/main.ipynb): predicting failure, outcome level and delivery, and early warning.

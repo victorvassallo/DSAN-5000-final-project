@@ -63,3 +63,8 @@ title: "Progress log"
 **M: 12-07-2026**
 
 * [x] Added leave-one-region-out validation, the multiclass and delivery index models, early-warning stages and the task team leader analysis
+
+**T: 12-08-2026**
+
+* [x] Wrote the report and landing page and built the site theme and interactive charts
+* [x] Expanded the literature review

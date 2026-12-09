@@ -1,0 +1,47 @@
+/*-- scss:defaults --*/
+$primary: #333333;
+$body-color: #222222;
+$link-color: #2a4365;
+$font-family-sans-serif: "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: "Source Serif Pro", Georgia, serif;
+$headings-color: #111111;
+$navbar-bg: #ffffff;
+$navbar-fg: #222222;
+$navbar-hl: #000000;
+$footer-bg: #ffffff;
+
+/*-- scss:rules --*/
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&family=Source+Serif+Pro:wght@600;700&display=swap");
+
+.navbar { border-bottom: 1px solid #dddddd; }
+
+.hero {
+  padding: 1rem 0 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #dddddd;
+  h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+  .lead { font-size: 1.15rem; color: #444444; }
+}
+
+.grid:has(.stat) { margin-bottom: 2rem; }
+
+.stat {
+  border: 1px solid #dddddd;
+  padding: 1rem 1.2rem;
+  height: 100%;
+  .value { display: block; font-family: $headings-font-family; font-size: 1.9rem; font-weight: 700; color: #111111; line-height: 1.1; }
+  .label { font-size: 0.95rem; color: #444444; }
+}
+
+.figure-caption, figcaption { font-size: 0.9rem; color: #555555; }
+
+div.callout, div.callout.callout-style-simple, div.callout.callout-style-default {
+  border: 1px solid #dddddd !important;
+  border-left: 1px solid #dddddd !important;
+  border-radius: 0;
+  background-color: #fafafa;
+}
+
+div.callout .callout-header { background-color: #f2f2f2 !important; }
+
+.quarto-title-banner { background: #ffffff; color: #111111; }

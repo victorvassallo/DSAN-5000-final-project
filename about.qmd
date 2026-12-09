@@ -1,0 +1,13 @@
+---
+title: "About"
+---
+
+## Victor Vassallo
+
+Graduate student in data science and analytics. My main interest is machine learning and natural language processing applied to policy and public data, where much of the evidence sits in long, unstructured documents. I have extensive experience building NLP and semantic modeling systems that classify qualitative research inputs, retrieval-augmented generation tools, and pipelines that combine structured records with narrative text. I also currently work on econometric research and predictive modeling.
+
+More about my work is at [victorevassallo.com](https://victorevassallo.com).
+
+## Projects
+
+- [Faulty Towers? Why World Bank infrastructure projects fall short](index.qmd)

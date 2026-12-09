@@ -1,0 +1,58 @@
+project:
+  type: website
+  resources:
+    - data/processed-data/projects.csv
+    - data/processed-data/sites.csv
+    - data/processed-data/disbursement_curves.csv
+    - data/processed-data/country_profiles.csv
+  render:
+    - "*.qmd"
+    - "*.ipynb"
+    - "!.venv"
+    - "!README.md"
+
+website:
+  title: "Faulty Towers?"
+  favicon: "assets/gu-logo.png"
+  page-navigation: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: report/report.qmd
+        text: Report
+      - text: "Technical details"
+        menu:
+          - text: Data collection
+            href: technical-details/data-collection/main.ipynb
+          - text: Data cleaning
+            href: technical-details/data-cleaning/main.ipynb
+          - text: Exploratory data analysis
+            href: technical-details/eda/main.ipynb
+          - text: Unsupervised learning
+            href: technical-details/unsupervised-learning/main.ipynb
+          - text: Supervised learning
+            href: technical-details/supervised-learning/main.ipynb
+          - text: Progress log
+            href: technical-details/progress-log.qmd
+          - text: LLM usage log
+            href: technical-details/llm-usage-log.qmd
+      - href: references.qmd
+        text: References
+      - href: about.qmd
+        text: About
+  page-footer:
+    left: "Faulty Towers? A study of World Bank infrastructure projects"
+    right: "Data: World Bank and Independent Evaluation Group, public APIs"
+
+format:
+  html:
+    theme: [cosmo, assets/theme.scss]
+    bibliography: ./assets/references.bib
+    csl: ./assets/nature.csl
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Show code"
+    fig-cap-location: bottom
+    link-external-newwindow: true

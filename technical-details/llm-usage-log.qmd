@@ -1,0 +1,22 @@
+---
+title: "LLM usage log"
+---
+
+LLM tools were used for the following tasks.
+
+## Brainstorming
+
+- Brainstorming project ideas and refining the project plan
+
+## Editing
+
+- Finding foundational sources to build out the literature review
+- Proofreading text for spelling and grammar
+- Fixing HTML formatting issues on the site
+- Updating the progress log
+
+## Code
+
+- Debugging
+- Setting a consistent color scheme across plots
+- Fixing HTML formatting issues with plots

@@ -13,6 +13,7 @@ LLM tools were used for the following tasks.
 - Finding foundational sources to build out the literature review
 - Proofreading text for spelling and grammar
 - Fixing HTML formatting issues on the site
+- Fixing in-text citation formatting in the literature review
 - Updating the progress log
 
 ## Code

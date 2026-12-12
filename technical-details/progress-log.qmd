@@ -73,3 +73,8 @@ title: "Progress log"
 
 * [x] Verified all references and DOIs and corrected unsupported literature claims
 * [x] Checked every quoted result against the notebook outputs
+
+**F: 12-11-2026**
+
+* [x] Revised the site after review: neutral theme, fewer charts on the learning, collection and cleaning pages, shorter text on the collection and cleaning pages
+* [x] Fixed the blank field coverage chart and label spacing across charts

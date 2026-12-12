@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Victor Vassallo">
+
+<title>Faulty Towers?</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./assets/gu-logo.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-fd873d53bc954217f30a4529b096562f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script>
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+</script>
+<script type="module">import "https://cdn.plot.ly/plotly-4.1.1.min"</script>
+
+
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Faulty Towers?</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./report/report.html"> 
+<span class="menu-text">Report</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-technical-details" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Technical details</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-technical-details">    
+        <li>
+    <a class="dropdown-item" href="./technical-details/data-collection/main.html">
+ <span class="dropdown-text">Data collection</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./technical-details/data-cleaning/main.html">
+ <span class="dropdown-text">Data cleaning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./technical-details/eda/main.html">
+ <span class="dropdown-text">Exploratory data analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./technical-details/unsupervised-learning/main.html">
+ <span class="dropdown-text">Unsupervised learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./technical-details/supervised-learning/main.html">
+ <span class="dropdown-text">Supervised learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./technical-details/progress-log.html">
+ <span class="dropdown-text">Progress log</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./technical-details/llm-usage-log.html">
+ <span class="dropdown-text">LLM usage log</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./references.html"> 
+<span class="menu-text">References</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-goes-wrong-when-the-world-builds" id="toc-what-goes-wrong-when-the-world-builds" class="nav-link active" data-scroll-target="#what-goes-wrong-when-the-world-builds">What goes wrong when the world builds?</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#audience" id="toc-audience" class="nav-link" data-scroll-target="#audience">Audience</a></li>
+  <li><a href="#research-questions" id="toc-research-questions" class="nav-link" data-scroll-target="#research-questions">Research questions</a></li>
+  <li><a href="#literature-review" id="toc-literature-review" class="nav-link" data-scroll-target="#literature-review">Literature review</a>
+  <ul class="collapse">
+  <li><a href="#good-countries-or-good-projects" id="toc-good-countries-or-good-projects" class="nav-link" data-scroll-target="#good-countries-or-good-projects">Good countries or good projects?</a></li>
+  <li><a href="#what-happens-inside-projects" id="toc-what-happens-inside-projects" class="nav-link" data-scroll-target="#what-happens-inside-projects">What happens inside projects</a></li>
+  <li><a href="#turbulence-and-fragility" id="toc-turbulence-and-fragility" class="nav-link" data-scroll-target="#turbulence-and-fragility">Turbulence and fragility</a></li>
+  <li><a href="#why-large-infrastructure-overruns" id="toc-why-large-infrastructure-overruns" class="nav-link" data-scroll-target="#why-large-infrastructure-overruns">Why large infrastructure overruns</a></li>
+  <li><a href="#methods-from-other-fields" id="toc-methods-from-other-fields" class="nav-link" data-scroll-target="#methods-from-other-fields">Methods from other fields</a></li>
+  </ul></li>
+  <li><a href="#what-is-on-this-site" id="toc-what-is-on-this-site" class="nav-link" data-scroll-target="#what-is-on-this-site">What is on this site</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Faulty Towers?</h1>
+<p class="subtitle lead">Why one in four World Bank infrastructure projects falls short, and how early it can be seen</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p><a href="./about.html">Victor Vassallo</a> </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-goes-wrong-when-the-world-builds" class="level1 hero">
+<h1>What goes wrong when the world builds?</h1>
+<p><span class="lead">Roads, power grids, water systems and flood defenses financed by the World Bank across 148 countries since 1987, read through their ratings, their money, their maps and the evaluators’ own words.</span></p>
+</section>
+<div class="grid">
+<div class="g-col-12 g-col-md-3">
+<div class="stat">
+<p><span class="value">2,890</span> <span class="label">rated infrastructure projects in 148 countries</span></p>
+</div>
+</div>
+<div class="g-col-12 g-col-md-3">
+<div class="stat">
+<p><span class="value">23%</span> <span class="label">rated Moderately Unsatisfactory or worse</span></p>
+</div>
+</div>
+<div class="g-col-12 g-col-md-3">
+<div class="stat">
+<p><span class="value">$310 bn</span> <span class="label">committed to the projects studied</span></p>
+</div>
+</div>
+<div class="g-col-12 g-col-md-3">
+<div class="stat">
+<p><span class="value">21,652</span> <span class="label">mapped project sites</span></p>
+</div>
+</div>
+</div>
+<div id="58b63f36" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div style="height:480px; width:100%;">            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script><script>if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="92da1bd4-eb52-4512-9a88-576cc1071acf" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("92da1bd4-eb52-4512-9a88-576cc1071acf")) {                    Plotly.newPlot(                        "92da1bd4-eb52-4512-9a88-576cc1071acf",                        [{"coloraxis":"coloraxis","customdata":[[40,13,0.325,"AFG"],[8,2,0.25,"AGO"],[37,8,0.21621621621621623,"ALB"],[41,11,0.2682926829268293,"ARG"],[29,2,0.06896551724137931,"ARM"],[24,4,0.16666666666666666,"AZE"],[14,6,0.42857142857142855,"BDI"],[18,4,0.2222222222222222,"BEN"],[21,4,0.19047619047619047,"BFA"],[48,13,0.2708333333333333,"BGD"],[13,2,0.15384615384615385,"BGR"],[32,4,0.125,"BIH"],[12,3,0.25,"BLR"],[6,1,0.16666666666666666,"BLZ"],[22,7,0.3181818181818182,"BOL"],[96,19,0.19791666666666666,"BRA"],[5,0,0.0,"BTN"],[10,5,0.5,"CAF"],[10,2,0.2,"CHL"],[255,23,0.09019607843137255,"CHN"],[15,4,0.26666666666666666,"CIV"],[18,4,0.2222222222222222,"CMR"],[27,7,0.25925925925925924,"COL"],[5,2,0.4,"CPV"],[9,5,0.5555555555555556,"DJI"],[10,2,0.2,"DOM"],[16,7,0.4375,"DZA"],[17,4,0.23529411764705882,"ECU"],[30,8,0.26666666666666666,"EGY"],[29,14,0.4827586206896552,"ETH"],[7,2,0.2857142857142857,"GAB"],[33,2,0.06060606060606061,"GEO"],[37,10,0.2702702702702703,"GHA"],[18,4,0.2222222222222222,"GIN"],[5,3,0.6,"GNB"],[6,3,0.5,"GTM"],[7,1,0.14285714285714285,"GUY"],[13,2,0.15384615384615385,"HND"],[23,7,0.30434782608695654,"HRV"],[19,8,0.42105263157894735,"HTI"],[6,0,0.0,"HUN"],[106,31,0.29245283018867924,"IDN"],[143,31,0.21678321678321677,"IND"],[12,5,0.4166666666666667,"IRN"],[9,2,0.2222222222222222,"IRQ"],[9,0,0.0,"JAM"],[13,3,0.23076923076923078,"JOR"],[18,1,0.05555555555555555,"KAZ"],[27,8,0.2962962962962963,"KEN"],[26,3,0.11538461538461539,"KGZ"],[18,6,0.3333333333333333,"KHM"],[5,1,0.2,"KIR"],[7,1,0.14285714285714285,"KOR"],[22,3,0.13636363636363635,"LAO"],[17,7,0.4117647058823529,"LBN"],[10,2,0.2,"LBR"],[7,2,0.2857142857142857,"LCA"],[28,7,0.25,"LKA"],[9,1,0.1111111111111111,"LSO"],[9,4,0.4444444444444444,"LTU"],[5,0,0.0,"LVA"],[32,8,0.25,"MAR"],[18,1,0.05555555555555555,"MDA"],[17,4,0.23529411764705882,"MDG"],[35,10,0.2857142857142857,"MEX"],[20,2,0.1,"MKD"],[20,6,0.3,"MLI"],[6,3,0.5,"MMR"],[7,2,0.2857142857142857,"MNE"],[15,2,0.13333333333333333,"MNG"],[41,8,0.1951219512195122,"MOZ"],[14,3,0.21428571428571427,"MRT"],[6,0,0.0,"MUS"],[18,5,0.2777777777777778,"MWI"],[17,2,0.11764705882352941,"NER"],[34,15,0.4411764705882353,"NGA"],[21,2,0.09523809523809523,"NIC"],[36,12,0.3333333333333333,"NPL"],[46,13,0.2826086956521739,"PAK"],[5,2,0.4,"PAN"],[27,10,0.37037037037037035,"PER"],[42,15,0.35714285714285715,"PHL"],[12,2,0.16666666666666666,"PNG"],[28,8,0.2857142857142857,"POL"],[9,1,0.1111111111111111,"PRY"],[21,4,0.19047619047619047,"ROU"],[20,7,0.35,"RUS"],[16,3,0.1875,"RWA"],[25,5,0.2,"SEN"],[7,1,0.14285714285714285,"SLB"],[14,5,0.35714285714285715,"SLE"],[6,0,0.0,"SOM"],[13,2,0.15384615384615385,"SRB"],[7,2,0.2857142857142857,"SSD"],[10,4,0.4,"TCD"],[7,0,0.0,"TGO"],[15,1,0.06666666666666667,"THA"],[17,4,0.23529411764705882,"TJK"],[8,1,0.125,"TON"],[23,7,0.30434782608695654,"TUN"],[32,4,0.125,"TUR"],[38,13,0.34210526315789475,"TZA"],[32,8,0.25,"UGA"],[13,3,0.23076923076923078,"UKR"],[14,1,0.07142857142857142,"URY"],[17,2,0.11764705882352941,"UZB"],[6,2,0.3333333333333333,"VEN"],[72,8,0.1111111111111111,"VNM"],[5,2,0.4,"VUT"],[11,0,0.0,"WSM"],[12,1,0.08333333333333333,"XKX"],[5,2,0.4,"ZAF"],[18,8,0.4444444444444444,"ZMB"],[7,2,0.2857142857142857,"ZWE"]],"geo":"geo","hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003eprojects=%{customdata[0]}\u003cbr\u003efailed=%{customdata[1]}\u003cbr\u003eShare failed=%{z:.0%}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["Afghanistan","Angola","Albania","Argentina","Armenia","Azerbaijan","Burundi","Benin","Burkina Faso","Bangladesh","Bulgaria","Bosnia and Herzegovina","Belarus","Belize","Bolivia","Brazil","Bhutan","Central African Republic","Chile","China","Cote d'Ivoire","Cameroon","Colombia","Cabo Verde","Djibouti","Dominican Republic","Algeria","Ecuador","Egypt, Arab Republic of","Ethiopia","Gabon","Georgia","Ghana","Guinea","Guinea-Bissau","Guatemala","Guyana","Honduras","Croatia","Haiti","Hungary","Indonesia","India","Iran, Islamic Republic of","Iraq","Jamaica","Jordan","Kazakhstan","Kenya","Kyrgyz Republic","Cambodia","Kiribati","Korea, Republic of","Lao People's Democratic Republic","Lebanon","Liberia","St. Lucia","Sri Lanka","Lesotho","Lithuania","Latvia","Morocco","Moldova","Madagascar","Mexico","North Macedonia","Mali","Myanmar","Montenegro","Mongolia","Mozambique","Mauritania","Mauritius","Malawi","Niger","Nigeria","Nicaragua","Nepal","Pakistan","Panama","Peru","Philippines","Papua New Guinea","Poland","Paraguay","Romania","Russian Federation","Rwanda","Senegal","Solomon Islands","Sierra Leone","Somalia, Federal Republic of","Serbia","South Sudan","Chad","Togo","Thailand","Tajikistan","Tonga","Tunisia","Turkiye","Tanzania","Uganda","Ukraine","Uruguay","Uzbekistan","Venezuela, Republica Bolivariana de","Viet Nam","Vanuatu","Samoa","Kosovo","South Africa","Zambia","Zimbabwe"],"locations":["AFG","AGO","ALB","ARG","ARM","AZE","BDI","BEN","BFA","BGD","BGR","BIH","BLR","BLZ","BOL","BRA","BTN","CAF","CHL","CHN","CIV","CMR","COL","CPV","DJI","DOM","DZA","ECU","EGY","ETH","GAB","GEO","GHA","GIN","GNB","GTM","GUY","HND","HRV","HTI","HUN","IDN","IND","IRN","IRQ","JAM","JOR","KAZ","KEN","KGZ","KHM","KIR","KOR","LAO","LBN","LBR","LCA","LKA","LSO","LTU","LVA","MAR","MDA","MDG","MEX","MKD","MLI","MMR","MNE","MNG","MOZ","MRT","MUS","MWI","NER","NGA","NIC","NPL","PAK","PAN","PER","PHL","PNG","POL","PRY","ROU","RUS","RWA","SEN","SLB","SLE","SOM","SRB","SSD","TCD","TGO","THA","TJK","TON","TUN","TUR","TZA","UGA","UKR","URY","UZB","VEN","VNM","VUT","WSM","XKX","ZAF","ZMB","ZWE"],"name":"","z":{"dtype":"f8","bdata":"zczMzMzM1D8AAAAAAADQP9C6wRT5rMs\u002fLFG7ErUr0T+WexphuaexP1VVVVVVVcU\u002f27Zt27Zt2z8cx3Ecx3HMPxiGYRiGYcg\u002fVVVVVVVV0T8UO7ETO7HDPwAAAAAAAMA\u002fAAAAAAAA0D9VVVVVVVXFP1100UUXXdQ\u002fVVVVVVVVyT8AAAAAAAAAAAAAAAAAAOA\u002fmpmZmZmZyT8XFxcXFxe3PxEREREREdE\u002fHMdxHMdxzD97Ce0ltJfQP5qZmZmZmdk\u002fchzHcRzH4T+amZmZmZnJPwAAAAAAANw\u002fHh4eHh4ezj8RERERERHRP0dY7mmE5d4\u002fkiRJkiRJ0j8IH3zwwQevP8IU+awbTNE\u002fHMdxHMdxzD8zMzMzMzPjPwAAAAAAAOA\u002fkiRJkiRJwj8UO7ETO7HDPzi96U1vetM\u002fKK+hvIby2j8AAAAAAAAAAPscUhOMt9I\u002fhOozbY2\u002fyz+rqqqqqqraPxzHcRzHccw\u002fAAAAAAAAAACe2Imd2InNPxzHcRzHcaw\u002faC+hvYT20j+e2Imd2Im9P1VVVVVVVdU\u002fmpmZmZmZyT+SJEmSJEnCP3TRRRdddME\u002fWlpaWlpa2j+amZmZmZnJP5IkSZIkSdI\u002fAAAAAAAA0D8cx3Ecx3G8PxzHcRzHcdw\u002fAAAAAAAAAAAAAAAAAADQPxzHcRzHcaw\u002fHh4eHh4ezj+SJEmSJEnSP5qZmZmZmbk\u002fMzMzMzMz0z8AAAAAAADgP5IkSZIkSdI\u002fERERERERwT\u002f6GJyPwfnIP9u2bdu2bcs\u002fAAAAAAAAAAByHMdxHMfRPx4eHh4eHr4\u002fPDw8PDw83D8YhmEYhmG4P1VVVVVVVdU\u002fIQtZyEIW0j+amZmZmZnZP0J7Ce0ltNc\u002ft23btm3b1j9VVVVVVVXFP5IkSZIkSdI\u002fHMdxHMdxvD8YhmEYhmHIP2ZmZmZmZtY\u002fAAAAAAAAyD+amZmZmZnJP5IkSZIkScI\u002ft23btm3b1j8AAAAAAAAAABQ7sRM7scM\u002fkiRJkiRJ0j+amZmZmZnZPwAAAAAAAAAAERERERERsT8eHh4eHh7OPwAAAAAAAMA\u002fOL3pTW960z8AAAAAAADAP1FeQ3kN5dU\u002fAAAAAAAA0D+e2Imd2InNP5IkSZIkSbI\u002fHh4eHh4evj9VVVVVVVXVPxzHcRzHcbw\u002fmpmZmZmZ2T8AAAAAAAAAAFVVVVVVVbU\u002fmpmZmZmZ2T8cx3Ecx3HcP5IkSZIkSdI\u002f"},"type":"choropleth"}],                        {"coloraxis":{"autocolorscale":false,"cmax":0.6,"cmin":0,"colorbar":{"tickformat":".0%","title":{"text":"Share failed"}},"colorscale":[[0.0,"#e8f1f2"],[0.5,"#edae49"],[1.0,"#d1495b"]]},"geo":{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"projection":{"type":"natural earth"},"showcoastlines":false,"showframe":false},"height":480,"legend":{"tracegroupgap":0},"margin":{"b":0,"l":0,"r":0,"t":50},"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#1f4e79","#d1495b","#edae49","#00798c","#66a182","#8d6a9f","#2e4057","#c97b63"],"font":{"color":"#2e4057","family":"Source Sans Pro, Helvetica, Arial, sans-serif","size":13},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left","bgcolor":"white"},"hovermode":"closest","margin":{"b":50,"l":60,"r":30,"t":60},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"font":{"size":17},"x":0,"xanchor":"left"},"xaxis":{"automargin":true,"gridcolor":"#e8ecf0","linecolor":"#EBF0F8","ticklabelstandoff":4,"ticks":"","title":{"standoff":15},"zerolinecolor":"#cfd6dd","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#e8ecf0","linecolor":"#EBF0F8","ticklabelstandoff":8,"ticks":"","title":{"standoff":15},"zerolinecolor":"#cfd6dd","zerolinewidth":2}}},"title":{"text":"Share of infrastructure projects rated unsatisfactory, by country"}},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('92da1bd4-eb52-4512-9a88-576cc1071acf');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
+</div>
+</div>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Infrastructure is the largest and most visible thing development banks finance. The Asian Development Bank alone estimates that developing Asia needs about $26 trillion of infrastructure investment between 2016 and 2030<span class="citation" data-cites="adb2017infrastructure"><sup><a href="#ref-adb2017infrastructure" role="doc-biblioref">1</a></sup></span>, and every region faces similar gaps. When a project falls short, the cost goes beyond the loan: a grid that is never connected, a water system that never reaches the households it was designed for, or a flood barrier left half built leaves people waiting years for the next attempt.</p>
+<p>After every World Bank project closes, the Bank’s Independent Evaluation Group (IEG) rates it and writes a review explaining what happened. Those reviews, together with the Bank’s records of every disbursement, every project site and every results target, are public. They have rarely been read together and at scale. This project collects all 2,890 rated infrastructure investment projects and 2,870 completion reviews and asks what separates the projects that deliver from those that do not.</p>
+</section>
+<section id="audience" class="level2">
+<h2 class="anchored" data-anchor-id="audience">Audience</h2>
+<p>The <a href="./report/report.html">report</a> is written for people who fund, plan or oversee infrastructure, such as finance ministries, development bank staff and policy researchers, and assumes no technical background. The technical pages are for data scientists who want to check or extend the analysis, and every step from API calls to models can be rerun from public data.</p>
+</section>
+<section id="research-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-questions">Research questions</h2>
+<ol type="1">
+<li>How often do infrastructure projects fall short worldwide, and how does this vary across regions, income groups, sectors and decades?</li>
+<li>What do evaluators say went wrong, and how do the causes differ across regions, sectors and eras?</li>
+<li>Do projects cluster by the problems they ran into, and do countries form distinct delivery profiles?</li>
+<li>Can approval-time information predict failure, and does a model trained on some regions generalize to others?</li>
+<li>How early in a project’s life can failure be seen in its disbursement record?</li>
+<li>What predicts how much of a project’s promised delivery actually happens?</li>
+<li>How do political instability, fragility and shocks such as conflict, coups, disasters and financial crises relate to outcomes across turbulent countries?</li>
+<li>Does the experience of the project’s task team leader matter, as earlier studies found?</li>
+</ol>
+</section>
+<section id="literature-review" class="level2">
+<h2 class="anchored" data-anchor-id="literature-review">Literature review</h2>
+<section id="good-countries-or-good-projects" class="level3">
+<h3 class="anchored" data-anchor-id="good-countries-or-good-projects">Good countries or good projects?</h3>
+<p>The most direct antecedent is a line of research that uses IEG’s ratings to ask whether project success is mainly a property of the country or of the project.<span class="citation" data-cites="isham1999forgotten"><sup><a href="#ref-isham1999forgotten" role="doc-biblioref">2</a></sup></span> showed, using the economic rates of return of more than a thousand World Bank-financed projects, that investments earn less where macroeconomic, trade and pricing policies are distorted, and that no kind of project is insulated from a poor policy environment.<span class="citation" data-cites="denizer2013good"><sup><a href="#ref-denizer2013good" role="doc-biblioref">3</a></sup></span> extended the question to over 6,000 rated projects and found that country-level policy and institutional quality is strongly associated with outcomes. They also found that most of the variation lies within countries and is linked to project-level factors: size, length, preparation and supervision effort, early-warning flags and the track record of the task manager.<span class="citation" data-cites="bulman2017good"><sup><a href="#ref-bulman2017good" role="doc-biblioref">4</a></sup></span> repeated the analysis for the World Bank and the Asian Development Bank and reached the same conclusion for both, with country characteristics explaining only 10 to 25 percent of project outcomes and shorter projects tending to do better. This project asks the same question for infrastructure alone and adds three kinds of evidence those studies did not use: disbursement histories, mapped sites and the text of the reviews.</p>
+</section>
+<section id="what-happens-inside-projects" class="level3">
+<h3 class="anchored" data-anchor-id="what-happens-inside-projects">What happens inside projects</h3>
+<p>A second strand looks at how projects are managed.<span class="citation" data-cites="kilby2000supervision"><sup><a href="#ref-kilby2000supervision" role="doc-biblioref">5</a></sup></span> found that early supervision by Bank staff improves project performance and that the gains outweigh the cost.<span class="citation" data-cites="ika2012critical"><sup><a href="#ref-ika2012critical" role="doc-biblioref">6</a></sup></span> surveyed World Bank task team leaders and identified supervision as a critical success factor, recommending stronger design and monitoring.<span class="citation" data-cites="raimondo2016monitoring"><sup><a href="#ref-raimondo2016monitoring" role="doc-biblioref">7</a></sup></span> found that projects with good monitoring and evaluation receive better outcome ratings, using in part a text analysis of IEG’s own narratives.<span class="citation" data-cites="honig2019reporting"><sup><a href="#ref-honig2019reporting" role="doc-biblioref">8</a></sup></span> showed that tight control from headquarters can hurt aid project performance in unpredictable environments, where field staff need room to adapt. Together these studies suggest that much of the answer to “why did it fail” lies in how a project was designed and run, which is exactly what the completion reviews describe.</p>
+</section>
+<section id="turbulence-and-fragility" class="level3">
+<h3 class="anchored" data-anchor-id="turbulence-and-fragility">Turbulence and fragility</h3>
+<p>Projects in fragile settings face their own risks.<span class="citation" data-cites="chauvet2010postconflict"><sup><a href="#ref-chauvet2010postconflict" role="doc-biblioref">9</a></sup></span> found that World Bank projects started soon after a conflict ends are more likely to fail, that the risk declines the longer peace lasts, and that supervision matters most in the first years of peace. Country governance is measured here with the Worldwide Governance Indicators<span class="citation" data-cites="kaufmann2011wgi"><sup><a href="#ref-kaufmann2011wgi" role="doc-biblioref">10</a></sup></span>, whose political stability index captures the likelihood of instability and politically motivated violence. This project adds an event-study view, following disbursements through coups and the outbreak of war, which shows the effect of a shock on a project before the rating arrives.</p>
+</section>
+<section id="why-large-infrastructure-overruns" class="level3">
+<h3 class="anchored" data-anchor-id="why-large-infrastructure-overruns">Why large infrastructure overruns</h3>
+<p>Infrastructure has a well-documented tendency to cost more, take longer and deliver less than planned.<span class="citation" data-cites="flyvbjerg2003megaprojects"><sup><a href="#ref-flyvbjerg2003megaprojects" role="doc-biblioref">11</a></sup></span> documented systematic cost overruns and benefit shortfalls in large transport projects and traced them to optimism bias and strategic misrepresentation at the planning stage.<span class="citation" data-cites="flyvbjerg2014megaprojects"><sup><a href="#ref-flyvbjerg2014megaprojects" role="doc-biblioref">12</a></sup></span> summarized the pattern as an “iron law” of megaprojects: over budget, over time, over and over again.<span class="citation" data-cites="ansar2014dams"><sup><a href="#ref-ansar2014dams" role="doc-biblioref">13</a></sup></span> found that the construction costs of large dams averaged about 90% above their approved budgets in real terms. These studies focus on cost and schedule. This one adds the question of whether the money was used at all and whether the targets were met.</p>
+</section>
+<section id="methods-from-other-fields" class="level3">
+<h3 class="anchored" data-anchor-id="methods-from-other-fields">Methods from other fields</h3>
+<p>Two methods come from outside development economics. Sentence-BERT embeddings<span class="citation" data-cites="reimers2019sentence"><sup><a href="#ref-reimers2019sentence" role="doc-biblioref">14</a></sup></span> represent the meaning of each lesson sentence, which allows the review text to be clustered and compared with descriptions of common causes of failure. SHAP values<span class="citation" data-cites="lundberg2017unified"><sup><a href="#ref-lundberg2017unified" role="doc-biblioref">15</a></sup></span> explain the predictions of the machine-learning models feature by feature.</p>
+</section>
+</section>
+<section id="what-is-on-this-site" class="level2">
+<h2 class="anchored" data-anchor-id="what-is-on-this-site">What is on this site</h2>
+<ul>
+<li><a href="./report/report.html">Report</a>: the findings in plain language, with interactive maps and recommendations.</li>
+<li><a href="./technical-details/data-collection/main.html">Data collection</a>: four public APIs and 282 MB of raw data.</li>
+<li><a href="./technical-details/data-cleaning/main.html">Data cleaning</a>: parsing reviews and transactions, and building the delivery index.</li>
+<li><a href="./technical-details/eda/main.html">Exploratory data analysis</a>: maps, strata, odds ratios and an event study of coups.</li>
+<li><a href="./technical-details/unsupervised-learning/main.html">Unsupervised learning</a>: what 27,000 lesson sentences say went wrong.</li>
+<li><a href="./technical-details/supervised-learning/main.html">Supervised learning</a>: predicting failure, outcome level and delivery, and early warning.</li>
+</ul>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" data-line-spacing="2" role="list">
+<div id="ref-adb2017infrastructure" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1. </div><div class="csl-right-inline">Asian Development Bank. <em>Meeting <span class="nocase">Asia’s</span> infrastructure needs</em>. (2017).</div>
+</div>
+<div id="ref-isham1999forgotten" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2. </div><div class="csl-right-inline">Isham, J. &amp; Kaufmann, D. The forgotten rationale for policy reform: The productivity of investment projects. <em>The Quarterly Journal of Economics</em> 114, 149–184 (1999).</div>
+</div>
+<div id="ref-denizer2013good" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3. </div><div class="csl-right-inline">Denizer, C., Kaufmann, D. &amp; Kraay, A. <a href="https://doi.org/10.1016/j.jdeveco.2013.06.003">Good countries or good projects? Macro and micro correlates of <span>World Bank</span> project performance</a>. <em>Journal of Development Economics</em> 105, 288–302 (2013).</div>
+</div>
+<div id="ref-bulman2017good" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4. </div><div class="csl-right-inline">Bulman, D., Kolkma, W. &amp; Kraay, A. <a href="https://doi.org/10.1007/s11558-016-9256-x">Good countries or good projects? Comparing macro and micro correlates of <span>World Bank</span> and <span>Asian Development Bank</span> project performance</a>. <em>The Review of International Organizations</em> 12, 335–363 (2017).</div>
+</div>
+<div id="ref-kilby2000supervision" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5. </div><div class="csl-right-inline">Kilby, C. <a href="https://doi.org/10.1016/S0304-3878(00)00082-1">Supervision and performance: The case of <span>World Bank</span> projects</a>. <em>Journal of Development Economics</em> 62, 233–259 (2000).</div>
+</div>
+<div id="ref-ika2012critical" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6. </div><div class="csl-right-inline">Ika, L. A., Diallo, A. &amp; Thuillier, D. <a href="https://doi.org/10.1016/j.ijproman.2011.03.005">Critical success factors for <span>World Bank</span> projects: An empirical investigation</a>. <em>International Journal of Project Management</em> 30, 105–116 (2012).</div>
+</div>
+<div id="ref-raimondo2016monitoring" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7. </div><div class="csl-right-inline">Raimondo, E. <em>What difference does good monitoring and evaluation make to <span>World Bank</span> project performance?</em> (2016) doi:<a href="https://doi.org/10.1596/1813-9450-7726">10.1596/1813-9450-7726</a>.</div>
+</div>
+<div id="ref-honig2019reporting" class="csl-entry" role="listitem">
+<div class="csl-left-margin">8. </div><div class="csl-right-inline">Honig, D. When reporting undermines performance: The costs of politically constrained organizational autonomy in foreign aid implementation. <em>International Organization</em> 73, 171–201 (2019).</div>
+</div>
+<div id="ref-chauvet2010postconflict" class="csl-entry" role="listitem">
+<div class="csl-left-margin">9. </div><div class="csl-right-inline">Chauvet, L., Collier, P. &amp; Duponchel, M. <em>What explains aid project success in post-conflict situations?</em> (2010) doi:<a href="https://doi.org/10.1596/1813-9450-5418">10.1596/1813-9450-5418</a>.</div>
+</div>
+<div id="ref-kaufmann2011wgi" class="csl-entry" role="listitem">
+<div class="csl-left-margin">10. </div><div class="csl-right-inline">Kaufmann, D., Kraay, A. &amp; Mastruzzi, M. <a href="https://doi.org/10.1017/S1876404511200046">The <span>Worldwide Governance Indicators</span>: Methodology and analytical issues</a>. <em>Hague Journal on the Rule of Law</em> 3, 220–246 (2011).</div>
+</div>
+<div id="ref-flyvbjerg2003megaprojects" class="csl-entry" role="listitem">
+<div class="csl-left-margin">11. </div><div class="csl-right-inline">Flyvbjerg, B., Bruzelius, N. &amp; Rothengatter, W. <em>Megaprojects and risk: An anatomy of ambition</em>. (Cambridge University Press, 2003).</div>
+</div>
+<div id="ref-flyvbjerg2014megaprojects" class="csl-entry" role="listitem">
+<div class="csl-left-margin">12. </div><div class="csl-right-inline">Flyvbjerg, B. <a href="https://doi.org/10.1002/pmj.21409">What you should know about megaprojects and why: An overview</a>. <em>Project Management Journal</em> 45, 6–19 (2014).</div>
+</div>
+<div id="ref-ansar2014dams" class="csl-entry" role="listitem">
+<div class="csl-left-margin">13. </div><div class="csl-right-inline">Ansar, A., Flyvbjerg, B., Budzier, A. &amp; Lunn, D. <a href="https://doi.org/10.1016/j.enpol.2013.10.069">Should we build more large dams? The actual costs of hydropower megaproject development</a>. <em>Energy Policy</em> 69, 43–56 (2014).</div>
+</div>
+<div id="ref-reimers2019sentence" class="csl-entry" role="listitem">
+<div class="csl-left-margin">14. </div><div class="csl-right-inline">Reimers, N. &amp; Gurevych, I. <span>Sentence-BERT</span>: Sentence embeddings using <span>Siamese</span> <span>BERT</span>-networks. in <em>Proceedings of the 2019 <span class="nocase">Conference on Empirical Methods in Natural Language Processing</span></em> 3982–3992 (2019). doi:<a href="https://doi.org/10.18653/v1/D19-1410">10.18653/v1/D19-1410</a>.</div>
+</div>
+<div id="ref-lundberg2017unified" class="csl-entry" role="listitem">
+<div class="csl-left-margin">15. </div><div class="csl-right-inline">Lundberg, S. M. &amp; Lee, S.-I. A unified approach to interpreting model predictions. in <em><span class="nocase">Advances in Neural Information Processing Systems</span> 30</em> 4765–4774 (2017).</div>
+</div>
+</div></section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Faulty Towers? A study of World Bank infrastructure projects</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Data: World Bank and Independent Evaluation Group, public APIs</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

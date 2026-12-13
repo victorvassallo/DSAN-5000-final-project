@@ -40,7 +40,7 @@ All of the data is public and comes from World Bank systems. For each project th
 - the evaluator's written review, including a section of "lessons";
 - the country's governance and income in the year the project was approved.
 
-Text analysis read about 27,000 lesson sentences to find recurring problems. Statistical models then tested which information, available on approval day or in the first years of a project, signals that it is heading for trouble. A separate measure, the **delivery index**, scores each project from 0 to 100 on whether its money was used and its targets met, independently of the evaluator's judgment.
+Text analysis read about 27,000 lesson sentences to find recurring problems. Statistical models then tested which information, available on approval day or in the first years of a project, signals that it is heading for trouble. A separate measure, the delivery index, scores each project from 0 to 100 on whether its money was used and its targets met, independently of the evaluator's judgment.
 
 ## Finding 1: Where projects fall short
 

@@ -1,5 +1,0 @@
-# Overview
-
-This page assembles the raw data for all 2,890 World Bank infrastructure investment projects rated by the Independent Evaluation Group (IEG), approved between 1987 and 2024 in 148 countries. Each project has four layers: IEG's ratings, the Bank's project record with its dates, money, transactions, sites and results framework, the text of the completion review, and country context for the approval year.
-
-Information known at approval feeds the prediction models, implementation data feeds the early-warning analysis, and the review text, written after closing, is used only to describe what went wrong.

@@ -225,7 +225,6 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
    
   <ul>
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a></li>
   <li><a href="#part-1-dimensionality-reduction" id="toc-part-1-dimensionality-reduction" class="nav-link" data-scroll-target="#part-1-dimensionality-reduction">Part 1: Dimensionality reduction</a>
   <ul class="collapse">
   <li><a href="#pca" id="toc-pca" class="nav-link" data-scroll-target="#pca">PCA</a></li>
@@ -277,10 +276,6 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
 <h1>Introduction</h1>
 <p>This page reads the evaluators’ lessons from every completion review to find out what went wrong and whether projects and countries group by the problems they ran into (research questions 2 and 3). The lessons are written after a project closes, so nothing here feeds the approval-time models on the <a href="../../technical-details/supervised-learning/main.html">supervised learning</a> page.</p>
 <p>Each lessons section is split into sentences and each sentence is embedded with the <code>all-MiniLM-L6-v2</code> sentence transformer<span class="citation" data-cites="reimers2019sentence"><sup><a href="#ref-reimers2019sentence" role="doc-biblioref">1</a></sup></span>, a model that maps text to 384-dimensional vectors where similar meanings lie close together. A project’s vector is the normalized mean of its sentence vectors. The same sentence vectors are compared with short descriptions of ten common causes of trouble to give every project a <strong>cause profile</strong>. TF-IDF weights over words and two-word phrases feed the topic model, whose output has to be readable as words.</p>
-</section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>The code and first drafts of the text on this page were generated with Claude and then reviewed and edited by the author (see the <a href="../../technical-details/llm-usage-log.html">LLM usage log</a>).</p>
 <div id="b99aa7f1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T19:54:35.629954Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T19:54:35.629872Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T19:54:45.984471Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T19:54:45.983842Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>

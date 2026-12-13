@@ -34,11 +34,11 @@ Developing Asia alone needs about $26 trillion of infrastructure investment betw
 
 All of the data is public and comes from World Bank systems. For each project the study gathered:
 
-- the independent evaluator's rating;
-- the full record of the loan: every disbursement and cancellation, the planned and actual closing dates, co-financiers and the mapped locations of its sites;
-- the results targets set at approval and how many were met;
-- the evaluator's written review, including a section of "lessons";
-- the country's governance and income in the year the project was approved.
+- Independent evaluator's rating
+- Full record of the loan: every disbursement and cancellation, the planned and actual closing dates, co-financiers and the mapped locations of its sites
+- Results targets set at approval and how many were met
+- Evaluator's written review, including a section of "lessons"
+- Country's governance and income in the year the project was approved
 
 Text analysis read about 27,000 lesson sentences to find recurring problems. Statistical models then tested which information, available on approval day or in the first years of a project, signals that it is heading for trouble. A separate measure, the delivery index, scores each project from 0 to 100 on whether its money was used and its targets met, independently of the evaluator's judgment.
 
@@ -70,7 +70,6 @@ Click a region to zoom into its sectors and outcomes. Energy and water projects 
 :::
 
 ```{python}
-#| fig-cap: "Every mapped site of a rated project. Use the buttons to zoom to a region and hover for the project."
 show("map_sites")
 ```
 
@@ -132,7 +131,7 @@ The groups were found by the data, not drawn by hand. Each of the 90 countries w
 
 - Few problems: about 40 countries, including China, Poland and Georgia, where every cause comes up less often than average and 19% of projects fail.
 - Capacity and monitoring gaps: about 43 countries, including India, Indonesia, Brazil and Nigeria, where weak agencies, weak monitoring and unrealistic designs come up more often, more loans are cancelled and 27% of projects fail.
-- Problems across the board: seven countries, among them Iraq, Egypt and the Central African Republic, where every cause comes up far more often, above all political change and economic crisis, and 31% of projects fail.
+- Problems across the board: seven countries, among them Iraq, Egypt and the Central African Republic, where every cause comes up far more often, above all political change and economic crisis, and over 30% of projects fail.
 
 ## Finding 4: Can it be seen coming?
 

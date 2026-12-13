@@ -224,8 +224,7 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a></li>
-  <li><a href="#code" id="toc-code" class="nav-link" data-scroll-target="#code">Code</a>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
   <li><a href="#evaluated-projects" id="toc-evaluated-projects" class="nav-link" data-scroll-target="#evaluated-projects">Evaluated projects</a></li>
   <li><a href="#full-project-records" id="toc-full-project-records" class="nav-link" data-scroll-target="#full-project-records">Full project records</a></li>
@@ -308,11 +307,6 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
 </tr>
 </tbody>
 </table>
-<p>The clients in <code>src/wbinfra/api.py</code> request project records in batches of 20, download documents with small thread pools, and retry failed requests with a growing wait.</p>
-</section>
-<section id="code" class="level1">
-<h1>Code</h1>
-<p>The API clients in <code>src/wbinfra/api.py</code> cache every response in <code>data/raw-data</code>, so re-running this page only calls an API for missing files. The code and first drafts of the text on this page were generated with Claude and then reviewed and edited by the author (see the <a href="../../technical-details/llm-usage-log.html">LLM usage log</a>).</p>
 <div id="435a16a2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T01:32:24.457116Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T01:32:24.456833Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T01:32:25.669290Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T01:32:25.668779Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
 <summary>Show code</summary>

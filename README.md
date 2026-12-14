@@ -33,8 +33,6 @@ done
 QUARTO_PYTHON=.venv/bin/python quarto render
 ```
 
-Run the notebooks in order. The first run downloads about 280 MB and takes roughly an hour, mostly for the review texts. Later runs read the cache. The unsupervised page embeds about 27,000 sentences on the CPU, and the supervised page tunes several models, so each takes a few minutes. On macOS the sentence-transformer model runs on the CPU because the Apple GPU backend crashes on some versions.
-
 ## Dependencies
 
 Python 3.11 or later, the packages in `requirements.txt`, and Quarto 1.5 or later.

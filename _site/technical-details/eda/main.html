@@ -229,10 +229,7 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
   <li><a href="#where-projects-fall-short" id="toc-where-projects-fall-short" class="nav-link" data-scroll-target="#where-projects-fall-short">Where projects fall short</a></li>
   <li><a href="#failure-across-strata" id="toc-failure-across-strata" class="nav-link" data-scroll-target="#failure-across-strata">Failure across strata</a></li>
   <li><a href="#which-differences-survive-together" id="toc-which-differences-survive-together" class="nav-link" data-scroll-target="#which-differences-survive-together">Which differences survive together</a></li>
-  <li><a href="#turbulence-and-outcomes" id="toc-turbulence-and-outcomes" class="nav-link" data-scroll-target="#turbulence-and-outcomes">Turbulence and outcomes</a>
-  <ul class="collapse">
-  <li><a href="#event-study-disbursements-around-coups-and-the-outbreak-of-war" id="toc-event-study-disbursements-around-coups-and-the-outbreak-of-war" class="nav-link" data-scroll-target="#event-study-disbursements-around-coups-and-the-outbreak-of-war">Event study: disbursements around coups and the outbreak of war</a></li>
-  </ul></li>
+  <li><a href="#turbulence-and-outcomes" id="toc-turbulence-and-outcomes" class="nav-link" data-scroll-target="#turbulence-and-outcomes">Turbulence and outcomes</a></li>
   <li><a href="#delays-and-the-delivery-index" id="toc-delays-and-the-delivery-index" class="nav-link" data-scroll-target="#delays-and-the-delivery-index">Delays and the delivery index</a></li>
   </ul></li>
   <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
@@ -263,7 +260,7 @@ if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.M
 
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
-<p>This page describes how often World Bank infrastructure projects fall short, where, and in what conditions (research questions 1 and 7). It works through the outcome geographically, then across strata (region, income group, fragility, sector and decade), tests which differences hold once the others are controlled for, looks at the delivery index built on the <a href="../../technical-details/data-cleaning/main.html">cleaning page</a>, and ends with an event study of what happens to project disbursements when a country goes through a coup or the outbreak of war.</p>
+<p>This page describes how often World Bank infrastructure projects fall short, where, and in what conditions. It works through the outcome geographically, then across strata (region, income group, fragility, sector and decade), tests which differences hold once the others are controlled for, looks at the delivery index built on the <a href="../../technical-details/data-cleaning/main.html">cleaning page</a>, and ends with an event study of what happens to project disbursements when a country goes through a coup or the outbreak of war.</p>
 <p>Methods are descriptive statistics, maps, Wilson confidence intervals for proportions, chi-square tests of independence, Kruskal-Wallis tests, Spearman correlations and a multivariable logistic regression reported as odds ratios.</p>
 <div id="681e5a23" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T01:32:58.859734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T01:32:58.859501Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T01:33:00.726734Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T01:33:00.726215Z&quot;}}" data-execution_count="1">
 <details class="code-fold">
@@ -514,7 +511,6 @@ if (outputEl) {{
 </div>
 </div>
 </div>
-<p>Most projects are rated Satisfactory or Moderately Satisfactory, and 23% fall on the unsatisfactory side, so the binary target has a minority class of about one in four. Slippage is right-skewed around a median of a year and a half, and the cancelled share is zero for most projects with a long tail of heavy cancellations. The delivery index is left-skewed: most projects use most of their money, and a minority fall far short. Preparation from concept to approval takes a median of 17 months, with a long tail of projects that took several years.</p>
 </section>
 <section id="where-projects-fall-short" class="level2">
 <h2 class="anchored" data-anchor-id="where-projects-fall-short">Where projects fall short</h2>
@@ -606,7 +602,6 @@ if (outputEl) {{
                         })                };            </script>        </div>
 </div>
 </div>
-<p>Every mapped project site is shown below, colored by the project’s rating. Hover for the project, country and sector, and use the buttons to zoom to a region.</p>
 <div id="49587762" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T01:33:00.958625Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T01:33:00.958526Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T01:33:01.069454Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T01:33:01.068844Z&quot;}}" data-execution_count="6">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -659,7 +654,7 @@ if (outputEl) {{
                         })                };            </script>        </div>
 </div>
 </div>
-<p>Failure is concentrated rather than spread evenly. Among the 68 countries with at least 15 rated projects, the rate ranges from about 6% in Moldova, Kazakhstan and Georgia, and 9% across China’s 255 projects, to more than 40% in Ethiopia, Zambia, Nigeria, Algeria, the Democratic Republic of Congo, Haiti and Lebanon. The decade slider shows that the pattern is not fixed, and several countries move between the low and high bands from one decade to the next. The site map shows the projects’ physical footprint, with dense clusters across South and East Asia, East Africa and Latin America and the failed projects scattered through all of them.</p>
+<p>Failure is concentrated rather than spread evenly. However the decade slider also shows that the pattern is not fixed, and several countries move between the low and high bands from one decade to the next. The site map shows the projects’ physical footprint, with dense clusters across South and East Asia, East Africa and Latin America and the failed projects scattered through all of them.</p>
 </section>
 <section id="failure-across-strata" class="level2">
 <h2 class="anchored" data-anchor-id="failure-across-strata">Failure across strata</h2>
@@ -852,7 +847,7 @@ if (outputEl) {{
 </div>
 </div>
 </div>
-<p>Four of the five groupings are clearly associated with failure. By region, East Asia &amp; Pacific and Europe &amp; Central Asia fail least, about 17%, and the two African regions and the Middle East, North Africa, Afghanistan &amp; Pakistan region fail most, 28-32%. Upper middle income countries do better than lower income ones. Energy and Water projects fail more often than Transport. The few projects approved in the 1980s and the handful already rated from the 2020s fail more, though both groups are small and their intervals are wide. The fragile or conflict-affected flag is the exception. Fragile settings fail slightly more often, 26% against 23%, but the difference is not significant (p = 0.14).</p>
+<p>Four of the five groupings are clearly associated with failure. By region, East Asia &amp; Pacific and Europe &amp; Central Asia fail least, while the two African regions and the Middle East, and North Africa fail most. Upper middle income countries do better than lower income ones. Energy and Water projects fail more often than Transport. Projects flagged as fragile or conflict-affected also fail slightly more often at 26% against 23%.</p>
 <div id="c6aa2ef1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T01:33:01.233681Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T01:33:01.233586Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T01:33:01.309110Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T01:33:01.308682Z&quot;}}" data-execution_count="13">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -953,7 +948,8 @@ if (outputEl) {{
 <pre><code>Pseudo R-squared 0.044</code></pre>
 </div>
 </div>
-<p>Region and sector differences survive the controls. Projects in both African regions and in the Middle East region have about twice the odds of failure of comparable projects in Europe &amp; Central Asia, and Energy and Water projects have higher odds than Transport. Political stability is the strongest continuous predictor: each standard deviation more stable at approval cuts the odds of failure by about a quarter (odds ratio 0.77, p &lt; 0.001). Once stability is in the model, the fragile or conflict-affected label adds nothing, and its odds ratio falls below one. Low income has no effect once region and stability are known. High income comes out with higher odds, but this uses today’s classification, and most of those countries were middle income when their projects were approved. The model explains only a small part of the variation (pseudo R-squared 0.04), which matches earlier findings that most differences in project outcomes lie within countries<span class="citation" data-cites="denizer2013good bulman2017good"><sup><a href="#ref-denizer2013good" role="doc-biblioref">1</a>,<a href="#ref-bulman2017good" role="doc-biblioref">2</a></sup></span>.</p>
+<p>Region and sector differences survive the controls. Projects in both African regions and in the Middle East region have about twice the odds of failure of comparable projects in Europe &amp; Central Asia, and Energy and Water projects have higher odds than Transport. Political stability is the strongest continuous predictor, with each standard deviation more stable at approval cuts the odds of failure by about a quarte.</p>
+<p>Once stability is in the model, the fragile or conflict-affected label adds nothing, and its odds ratio falls below one. Low income has no effect once region and stability are known. High income comes out with higher odds (but this uses today’s classification, and most of those countries were middle income when their projects were approved) and the model explains only a small part of the variation, as most externalities come from domestic differences<span class="citation" data-cites="denizer2013good bulman2017good"><sup><a href="#ref-denizer2013good" role="doc-biblioref">1</a>,<a href="#ref-bulman2017good" role="doc-biblioref">2</a></sup></span>.</p>
 </section>
 <section id="turbulence-and-outcomes" class="level2">
 <h2 class="anchored" data-anchor-id="turbulence-and-outcomes">Turbulence and outcomes</h2>
@@ -1002,9 +998,9 @@ if (outputEl) {{
                         })                };            </script>        </div>
 </div>
 </div>
-<section id="event-study-disbursements-around-coups-and-the-outbreak-of-war" class="level3">
-<h3 class="anchored" data-anchor-id="event-study-disbursements-around-coups-and-the-outbreak-of-war">Event study: disbursements around coups and the outbreak of war</h3>
-<p>Ratings come years after the fact, while disbursements show the effect of a shock as it happens. For each event below, every infrastructure project in the dataset that disbursed in the affected country in the two years before the event is followed from 24 months before to 24 months after. Each project’s monthly disbursements are divided by its own average over the two years before the event, so a value of 1 means business as usual. Projects need at least three months with disbursements in that window, and medians are used so that projects just starting up do not dominate. Disbursements also wind down naturally as projects approach closing, so the dashed line repeats the calculation for every project in the other countries over the same calendar windows, as a baseline.</p>
+<section id="disbursement-as-a-measure-of-shock" class="level4">
+<h4 class="anchored" data-anchor-id="disbursement-as-a-measure-of-shock">Disbursement as a measure of shock</h4>
+<p>Disbursements were used as they are able to show the effect of a shock as it happens, while ratings typically come years after the fact. For each event below, every infrastructure project in the dataset that disbursed in the affected country in the two years before the event is followed from 24 months before to 24 months after. Each project’s monthly disbursements are divided by its own average over the two years before the event, so a value of 1 means business as usual. Projects need at least three months with disbursements in that window, and medians are used so that projects just starting up do not dominate. Disbursements also wind down naturally as projects approach closing, so the dashed line repeats the calculation for every project in the other countries over the same calendar windows, as a baseline.</p>
 <div id="f86ff49e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T01:33:01.403878Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T01:33:01.403750Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T01:33:27.536292Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T01:33:27.535015Z&quot;}}" data-execution_count="16">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1176,11 +1172,12 @@ if (outputEl) {{
 </div>
 </div>
 </div>
-<p>Against the baseline, the shocks split into two groups. Where the World Bank paused its program, disbursements stopped almost completely. That happened in Afghanistan after the 2021 takeover and in Myanmar after the coup, and disbursement also fell sharply in Niger. After the coups in Burkina Faso and Guinea, disbursements carried on close to their earlier pace. This suggests that the Bank’s response to the new government matters more than the shock itself. Ukraine’s two infrastructure projects also slowed sharply after the invasion, a small sample that may reflect a reallocation of support to other operations. The Thailand estimate rests on one project. Projects elsewhere over the same dates held steady (median 1.1 times their earlier pace). A pause of this kind usually ends in cancellation and an unsatisfactory rating, which is the mechanism behind the link between instability and failure.</p>
+<p>Against the baseline, the shocks split into two groups. Where the World Bank paused its program, disbursements stopped almost completely. That happened in Afghanistan after the 2021 takeover and in Myanmar after the coup, and disbursement also fell sharply in Niger. However, after the coups in Burkina Faso and Guinea, disbursements carried on close to their earlier pace. This suggests that the Bank’s response to the new government matters more than the shock itself. Ukraine’s two infrastructure projects also slowed sharply after the invasion, a small sample that may reflect a reallocation of support to other operations. Projects elsewhere over the same dates held steady so a pause of this kind usually ends in cancellation and an unsatisfactory rating, which is the mechanism behind the link between instability and failure.</p>
 </section>
 </section>
 <section id="delays-and-the-delivery-index" class="level2">
 <h2 class="anchored" data-anchor-id="delays-and-the-delivery-index">Delays and the delivery index</h2>
+<p>The delivery index differs across regions as evidence by Kruskal-Wallis p &lt; 0.001. In the correlation matrix the outcome rating moves with political stability, government effectiveness and income, and against cancellations and effectiveness delays. The governance indicators are strongly correlated with each other and with GDP per capita, which is why the models keep a subset. The delivery index is only weakly related to approval-time features, the strongest being a small negative link with project size, demonstrating that thse projects may be farily complex to accurately predict.</p>
 <div id="d9eebf74" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-12T01:33:27.568734Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-12T01:33:27.568657Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-12T01:33:27.638815Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-12T01:33:27.638214Z&quot;}}" data-execution_count="18">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -1262,7 +1259,6 @@ if (outputEl) {{
                         })                };            </script>        </div>
 </div>
 </div>
-<p>The delivery index differs across regions (Kruskal-Wallis p &lt; 0.001), and South Asia and the Middle East region have the lowest medians. In the correlation matrix the outcome rating moves with political stability, government effectiveness and income, and against cancellations and effectiveness delays. The governance indicators are strongly correlated with each other and with GDP per capita, which is why the models keep a subset. The delivery index is only weakly related to approval-time features, the strongest being a small negative link with project size, an early sign that it will be hard to predict.</p>
 </section>
 </section>
 <section id="summary" class="level1">

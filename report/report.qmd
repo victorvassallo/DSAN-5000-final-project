@@ -16,28 +16,26 @@ show = lambda name: pio.read_json(f"figures/{name}.json").show()
 
 ## Executive summary
 
-Between 1987 and 2024 the World Bank financed 2,890 road, power, water, urban and digital projects in 148 countries, worth about $310 billion in all. Its independent evaluators judged 23% of them, almost one in four, to have fallen short of their goals. This report reads all of those evaluations, together with each project's money trail, map and results targets, and finds five things.
+Between 1987 and 2024 the World Bank financed 2,890 road, power, water, urban and digital projects in 148 countries, worth about $310 billion in all. Its independent evaluators judged 23% of them, almost one in four, to have fallen short of their goals. This report reads all of those evaluations, together with each project's money trail, map and results targets, and finds five things:
 
-::: {.callout-note appearance="simple" icon=false}
 1. No single factor decides whether a project succeeds. Region, sector and political stability each shift the odds, but together they explain only a small part of the variation in outcomes, and countries differ in which problems their projects run into, so risk has to be judged from the particular combination of factors each project faces.
 2. Political instability is the clearest warning sign. Projects approved in the least stable fifth of countries fail a third of the time, and when a coup or takeover leads the Bank to pause its program, disbursements stop within months.
 3. Evaluators of failed projects write about weak institutions, unrealistic designs, unmeasurable objectives and shifting politics. Procurement delays and land clearance come up as often in projects that succeed.
 4. Projects that have spent less than 15% of their loan halfway through their planned life fail 29% of the time, against 13 to 19% for projects spending at a normal pace.
 5. Models built on information available at approval rank a failed project above a successful one about two times in three, which is enough to target extra scrutiny but too little to judge a single project.
-:::
 
-## Why this matters
+## Relevance
 
-Developing Asia alone needs about $26 trillion of infrastructure investment between 2016 and 2030 [@adb2017infrastructure], and Africa, Latin America and the Middle East face gaps of their own. Large infrastructure projects are notorious for running over budget and over time [@flyvbjerg2014megaprojects], and development projects carry extra risks: weaker institutions, volatile politics and conflict. Every failed project is money that could have built something else, and often years of delay for the people it was meant to serve. Knowing which projects are likely to struggle, and why, lets lenders and governments spend scarce supervision time where it matters most.
+Developing Asia alone needs about $26 trillion of infrastructure investment between 2016 and 2030 [@adb2017infrastructure], and Africa, Latin America and the Middle East face gaps of their own. Large infrastructure projects are notorious for running over budget and over time [@flyvbjerg2014megaprojects], and development projects are especially sensitive to externalities outside of the project's control like weaker institutions, volatile politics and conflict. Every failed project is money that could have built something else, and often years of delay for the people it was meant to serve. Knowing which projects are likely to struggle, and why, lets lenders and governments spend scarce supervision time where it matters most.
 
-## How the study worked
+## Methods 
 
 All of the data is public and comes from World Bank systems. For each project the study gathered:
 
 - Independent evaluator's rating
-- Full record of the loan: every disbursement and cancellation, the planned and actual closing dates, co-financiers and the mapped locations of its sites
+- Full record of the loan disbursements, including the date and amount of every payment
 - Results targets set at approval and how many were met
-- Evaluator's written review, including a section of "lessons"
+- Evaluator's written review, including a section on lessons learned
 - Country's governance and income in the year the project was approved
 
 Text analysis read about 27,000 lesson sentences to find recurring problems. Statistical models then tested which information, available on approval day or in the first years of a project, signals that it is heading for trouble. A separate measure, the delivery index, scores each project from 0 to 100 on whether its money was used and its targets met, independently of the evaluator's judgment.
@@ -45,11 +43,10 @@ Text analysis read about 27,000 lesson sentences to find recurring problems. Sta
 ## Finding 1: Where projects fall short
 
 ```{python}
-#| fig-cap: "Share of infrastructure projects rated unsatisfactory, by country (countries with at least five rated projects). Hover for details."
 show("map_failure")
 ```
 
-Failure is concentrated. Among countries with at least fifteen rated projects, Moldova, Kazakhstan and Georgia saw about one project in sixteen fall short, and China about one in eleven across 255 projects. Ethiopia, Zambia, Nigeria, Algeria, the Democratic Republic of the Congo, Haiti and Lebanon saw more than four in ten fall short.
+Failure is concentrated. Among countries with at least fifteen rated projects, Moldova, Kazakhstan and Georgia saw about one project in sixteen fall short, and China about one in eleven across 255 projects. While Ethiopia, Zambia, Nigeria, Algeria, the Democratic Republic of the Congo, Haiti and Lebanon saw more than four in ten fall short.
 
 ::: {.panel-tabset}
 ### By region
@@ -76,20 +73,20 @@ show("map_sites")
 ## Finding 2: Instability is the clearest warning sign
 
 ```{python}
-#| fig-cap: "Failure rate by the political stability of the country in the year of approval, with 95% confidence intervals."
 show("stability")
 ```
 
-Projects approved in the least stable fifth of countries fail 32% of the time, against about 20% elsewhere. Political stability matters more than poverty or the official label "fragile or conflict-affected": once stability is taken into account, being a low-income country or carrying that label adds nothing to the risk.
+Projects approved in the least stable fifth of countries fail 32% of the time, against about 20% elsewhere. Political stability matters more than poverty or the official label "fragile or conflict-affected" to the extent that once stability is taken into account, being a low-income country or carrying that label adds nothing to the risk.
 
 Ratings arrive years after the fact, but the money trail shows what happens when stability breaks down. The chart follows the disbursements of every project active in seven countries through a coup, takeover or invasion, compared with projects elsewhere over the same dates.
 
 ```{python}
-#| fig-cap: "Disbursements around coups and outbreaks of war, relative to each project's pace over the two years before. Grey lines are individual countries."
 show("event_study")
 ```
 
-::: {.callout-warning icon=false title="Turbulent countries"}
+#### Turbulent countries
+
+::: {.callout-note appearance="simple" icon=false}
 After the military takeover in Myanmar in February 2021 and the takeover of Afghanistan in August 2021, the World Bank paused disbursements and project spending in both countries fell to almost nothing. Disbursement also fell sharply in Niger after the July 2023 coup. In Burkina Faso and Guinea, however projects kept spending at close to their earlier pace after the coups of 2021 and 2022. Ergo, while political instability is highly likely to trigger a review of financing, the shock alone does not decide a project's fate.
 :::
 
@@ -98,11 +95,10 @@ After the military takeover in Myanmar in February 2021 and the takeover of Afgh
 Each review ends with lessons for future projects. Read together, the lessons from 2,826 reviews fall into ten recurring themes, and their failure rates differ almost threefold.
 
 ```{python}
-#| fig-cap: "Failure rate by the main theme of each project's lessons. The bar label is the number of projects; the dashed line is the average."
 show("themes")
 ```
 
-Projects whose lessons are about working with communities and local governments, maintaining roads or acquiring land mostly succeeded: those are the lessons of projects that got the work done and are refining how. Projects whose lessons are about results frameworks, sector reform and political commitment failed at more than twice that rate: those are the lessons of projects whose plans did not fit the country they were in.
+Projects whose lessons are about working with communities and local governments, maintaining roads or acquiring land mostly succeeded. Subsequently, these lessons focus less on whether or not the work got done, but refining how to do it better. Projects whose lessons are about results frameworks, sector reform and political commitment failed at more than twice that rate. Those lessons are more indicative of projects whose original plans did not or no longer fit the country they were in.
 
 ::: {.panel-tabset}
 ### Causes raised
@@ -111,7 +107,7 @@ Projects whose lessons are about working with communities and local governments,
 show("causes")
 ```
 
-The text was also checked for ten specific causes of trouble. Weak implementing capacity, unrealistic designs, political change and weak monitoring each appear about 1.7 times as often in the lessons of failed projects. Procurement delays appear equally often in both, so they are a cost of building rather than a reason for failure.
+The text was also checked for ten specific causes of trouble. Weak implementing capacity, unrealistic designs, political change and weak monitoring each appear about 1.5 times as often in the lessons of failed projects. Procurement delays appear equally often in both, so they are a cost of building rather than a reason for failure.
 
 ### Explore the lessons
 
@@ -123,41 +119,40 @@ Each point is a project, placed near projects with similar lessons. Crosses mark
 :::
 
 ```{python}
-#| fig-cap: "Country delivery profiles, found by clustering countries on their outcomes and the problems their evaluators raised. Hover for each country's failure rate and number of projects."
+#| fig-cap: "Country delivery profiles were found by clustering countries on their outcomes and the problems their evaluators raised. Hover for each country's failure rate and number of projects."
 show("country_profiles")
 ```
 
-The groups were found by the data, not drawn by hand. Each of the 90 countries with at least eight rated projects was described by its failure rate, how much of its loans were used or cancelled, how late its projects ran, and how often its evaluators raised each of the ten causes. A clustering algorithm then grouped countries with similar records, and the groups were named afterward from what their members have in common. The boundaries between groups are soft, so they describe tendencies rather than fixed types.
+Each of the 90 countries with at least eight rated projects was described by its failure rate, how much of its loans were used or cancelled, how late its projects ran, and how often its evaluators raised each of the ten causes. A clustering algorithm then grouped countries with similar records, and the groups were named afterward from what their members have in common. The boundaries between groups are soft, so rather than fixed types they encapsulate the following tendencies:
 
-- Few problems: about 40 countries, including China, Poland and Georgia, where every cause comes up less often than average and 19% of projects fail.
-- Capacity and monitoring gaps: about 43 countries, including India, Indonesia, Brazil and Nigeria, where weak agencies, weak monitoring and unrealistic designs come up more often, more loans are cancelled and 27% of projects fail.
-- Problems across the board: seven countries, among them Iraq, Egypt and the Central African Republic, where every cause comes up far more often, above all political change and economic crisis, and over 30% of projects fail.
+- Few problems: 40 countries, including China, Poland and Georgia, where every cause comes up less often than average and 19% of projects fail.
+- Capacity and monitoring gaps: 43 countries, including India, Indonesia, Brazil and Nigeria, where weak agencies, weak monitoring and unrealistic designs come up more often, more loans are cancelled and 27% of projects fail.
+- Problems across the board: 7 countries, among them Iraq, Egypt and the Central African Republic, where every cause comes up far more often, above all political change and economic crisis, and over 30% of projects fail.
 
 ## Finding 4: Can it be seen coming?
 
 ```{python}
-#| fig-cap: "How well failure can be predicted as more of a project's life is observed, for recent projects with complete spending records. Bars span the 10th to 90th percentile of cross-validation folds."
+#| fig-cap: "How well failure can be predicted over the course of a project's lifecycle is observed, with an emphasis on recent projects with complete spending records. Bars span the 10th to 90th percentile of cross-validation folds."
 show("early_warning")
 ```
 
 On approval day, a model using everything known about the project and its country picks out the riskier projects about two times in three. The project's own description is the most informative input, followed by the country's political stability, how long the project took to prepare, its region and its sector. Size, co-financing and the number of sites tell us very little.
 
-The picture sharpens as the project unfolds. By the halfway point of its planned life, how much of the loan has been spent is a clear signal.
-
 ```{python}
-#| fig-cap: "Failure rate by share of the loan disbursed at the halfway point of the planned life. Bar labels show the number of projects."
 show("disb_band")
 ```
 
-Two further results matter for anyone using such a model. It works best in regions where instability drives failure, such as West and Central Africa and Latin America, and hardly at all in Europe and Central Asia, where what goes wrong is more local. Projects led by staff with four or more earlier projects of their own also failed less often, 16% against 25% for first-time leaders, in line with earlier research [@denizer2013good].
+Two further results matter for anyone using such a model. It works best in regions where instability drives failure, such as West and Central Africa and Latin America, and hardly at all in Europe and Central Asia, where what goes wrong is more often highly localized. Projects led by staff with four or more earlier projects of their own also failed less often, 16% against 25% for first-time leaders, in line with earlier research [@denizer2013good].
 
 ## Recommendations
 
+::: {.callout-note appearance="simple" icon=false}
 1. Where political stability is low, build projects in stages that each deliver something usable, agree in advance how financing will continue through a change of government, and plan for a possible pause.
 2. Appraisal should check the plan against the institutions that will run it as closely as it checks the engineering. The projects most likely to fail ask too much of weak agencies, set objectives that cannot be measured, or depend on reforms that lack political backing.
 3. Review any project that has spent less than 15% of its loan halfway through its planned life. The check is cheap and leaves time to act before the closing date.
 4. Use approval-time risk models to choose which projects get closer supervision, and recalibrate them by region. They rank risk reasonably well in Africa and Latin America and no better than chance in Europe and Central Asia.
 5. Pair first-time project leaders with experienced staff on high-risk projects, since projects led by first-time leaders failed more often.
+:::
 
 ## Conclusion
 

@@ -48,22 +48,22 @@ pio.read_json("report/figures/map_failure.json").show()
 
 ## Introduction
 
-Infrastructure is the largest and most visible thing development banks finance. The Asian Development Bank alone estimates that developing Asia needs about \$26 trillion of infrastructure investment between 2016 and 2030 [@adb2017infrastructure], and every region faces similar gaps. When a project falls short, the cost goes beyond the loan: a grid that is never connected, a water system that never reaches the households it was designed for, or a flood barrier left half built leaves people waiting years for the next attempt.
+Infrastructure is the largest and most visible thing development banks finance. The Asian Development Bank alone estimates that developing Asia needs about \$26 trillion of infrastructure investment between 2016 and 2030 [@adb2017infrastructure], and every region faces similar gaps. Beyond that, when a project falls short, the impacts ripple far outside the cost of the loan. A grid never gets connected, a water system never reaches households, a flood barrier gets abandoned half built and people are left waiting years for the next attempt.
 
-After every World Bank project closes, the Bank's Independent Evaluation Group (IEG) rates it and writes a review explaining what happened. Those reviews, together with the Bank's records of every disbursement, every project site and every results target, are public. They have rarely been read together and at scale. This project collects all 2,890 rated infrastructure investment projects and 2,870 completion reviews and asks what separates the projects that deliver from those that do not.
+After every World Bank project closes, the Bank's Independent Evaluation Group (IEG) rates it and writes a review explaining what happened. Those reviews, together with the Bank's records of every disbursement, every project site and every results target, are public. This project collects all 2,890 rated infrastructure investment projects and 2,870 completion reviews and asks what separates the projects that deliver from those that do not.
 
 ## Audience
 
-The [report](report/report.qmd) is written for people who fund, plan or oversee infrastructure, such as finance ministries, development bank staff and policy researchers, and assumes no technical background. The technical pages are for data scientists who want to check or extend the analysis, and every step from API calls to models can be rerun from public data.
+The [report](report/report.qmd) is written for stakeholders who fund, plan or oversee infrastructure, such as finance ministries, development bank staff and policy researchers, and assumes no technical background. The technical pages are for data scientists and subject matter experts who want to check or extend the analysis done by API calls and models, all of which can be rerun from public data.
 
 ## Research questions
 
 1.  How often do infrastructure projects fall short worldwide, and how does this vary across regions, income groups, sectors and decades?
 2.  What do evaluators say went wrong, and how do the causes differ across regions, sectors and eras?
-3.  Do projects cluster by the problems they ran into, and do countries form distinct delivery profiles?
+3.  Do projects cluster by the problems they ran into, and do these clusters form distinct delivery profiles?
 4.  Can approval-time information predict failure, and does a model trained on some regions generalize to others?
 5.  How early in a project's life can failure be seen in its disbursement record?
-6.  What predicts how much of a project's promised delivery actually happens?
+6.  What predicts how much of a project's promised delivery comes to fruition?
 7.  How do political instability, fragility and shocks such as conflict, coups, disasters and financial crises relate to outcomes across turbulent countries?
 8.  Does the experience of the project's task team leader matter, as earlier studies found?
 
@@ -83,7 +83,7 @@ Projects in fragile settings face their own risks. Chauvet et al. [@chauvet2010p
 
 ### Why large infrastructure overruns
 
-Infrastructure has a well-documented tendency to cost more, take longer and deliver less than planned. Flyvbjerg et al. [@flyvbjerg2003megaprojects] documented systematic cost overruns and benefit shortfalls in large transport projects and traced them to optimism bias and strategic misrepresentation at the planning stage. Flyvbjerg [@flyvbjerg2014megaprojects] summarized the pattern as an "iron law" of megaprojects: over budget, over time, over and over again. Ansar et al. [@ansar2014dams] found that the construction costs of large dams averaged about 90% above their approved budgets in real terms. These studies focus on cost and schedule. This one adds the question of whether the money was used at all and whether the targets were met.
+Infrastructure has a well-documented tendency to cost more, take longer and deliver less than planned. Flyvbjerg et al. [@flyvbjerg2003megaprojects] documented systematic cost overruns and benefit shortfalls in large transport projects and traced them to optimism bias and strategic misrepresentation at the planning stage. Flyvbjerg [@flyvbjerg2014megaprojects] summarized the pattern regarding megaprojects as over budget, over time, over and over again. Ansar et al. [@ansar2014dams] found that the construction costs of large dams averaged about 90% above their approved budgets in real terms. These studies focus on cost and schedule. This one adds the question of whether the money was used at all and whether the targets were met.
 
 ### Methods from other fields
 
